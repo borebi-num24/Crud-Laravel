@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AlunoController;
+use App\Http\Controllers\Auth\GoogleController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,3 +31,9 @@ Route::put('/admin/alunos/atualizar/{id}', [AlunoController::class, 'atualizar']
 
 Route::get('/admin/alunos/excluir/{id}', [AlunoController::class, 'excluir'])
 ->name('admin.alunos.excluir');
+// Redireciona o usuário para o Google
+Route::get('/auth/google',
+[GoogleController::class, 'redirectToGoogle'])->name('auth.google');
+// Callback onde o Google retorna os dados do usuário
+Route::get('/auth/google/callback',
+[GoogleController::class, 'handleGoogleCallback']);

@@ -35,6 +35,9 @@
 <body>
 
     @yield('conteudo')
+    <a href="{{ route('auth.google') }}"
+class="btn btn-google">Entrar com o Google </
+a>
 
 </body>
 
